@@ -33,3 +33,9 @@ def test_complete_checkout(shop: Page):
     shop.locator("#continue").click()
     shop.locator("#finish").click()
     expect(shop.locator(".complete-header")).to_have_text("Thank you for your order!")
+
+
+def test_logout(shop: Page):
+    shop.locator("#react-burger-menu-btn").click()
+    shop.locator("#logout_sidebar_link").click()
+    expect(shop.locator("#login-button")).to_be_visible()
